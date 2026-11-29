@@ -75,9 +75,9 @@ python scripts/evaluate_svm_human_cv.py --output data/processed/svm_human_cv_v1.
 | 只上網 | 48%（24／50） | 14.4 秒 |
 | 混合 | 48%（24／50） | 9.6 秒 |
 
-混合與只上網各檢出 24 則，混合的中位時間少 4.8 秒。30 筆人工評分另行進行。[實驗三執行摘要](experiments/exp3_summary.json)
+混合與只上網各檢出 24 則，混合的中位時間少 4.8 秒。30 筆雙人盲評已完成，整體一致度及三種查證方式的分項結果見[實驗三完整報告](experiments/實驗三_謠言查證評估.md)、[盲評彙總](experiments/exp3_blind_review_summary_v1.json)、[模式對照表](experiments/exp3_rating_key.csv)與[執行摘要](experiments/exp3_summary.json)。
 
-從專案根目錄執行 `streamlit run app/app.py` 可開啟網站。網站顯示分類、理由、風險和可疑片段，並依 `needs_verification` 交由查證流程。
+從專案根目錄執行 `streamlit run app/app.py` 可開啟網站。網站顯示分類、理由、風險和可疑片段，並依 `needs_verification` 交由查證流程。分類暫時失敗時，網站仍會嘗試查證。
 
 ## 資料夾
 

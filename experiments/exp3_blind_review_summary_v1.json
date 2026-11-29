@@ -1,0 +1,95 @@
+{
+  "rows": 30,
+  "distinct_messages": 10,
+  "rows_per_mode": 10,
+  "mode_key_validation": "passed",
+  "overall_agreement": {
+    "reasonableness_exact": 19,
+    "reasonableness_within_one": 30,
+    "reasonableness_linear_weighted_cohens_kappa": 0.7591240875912408,
+    "source_support_exact": 27,
+    "source_support_both_yes": 16,
+    "source_support_both_no": 11,
+    "source_support_cohens_kappa": 0.7963800904977376
+  },
+  "by_mode": {
+    "db_only": {
+      "n_messages": 10,
+      "raters": {
+        "rater_1": {
+          "reasonableness_mean": 3.0,
+          "reasonableness_median": 2.0,
+          "source_support_yes": 4,
+          "source_support_rate": 0.4
+        },
+        "rater_2": {
+          "reasonableness_mean": 2.7,
+          "reasonableness_median": 2.0,
+          "source_support_yes": 4,
+          "source_support_rate": 0.4
+        }
+      },
+      "inter_rater": {
+        "reasonableness_exact": 7,
+        "reasonableness_within_one": 10,
+        "reasonableness_linear_weighted_cohens_kappa": 0.792,
+        "source_support_exact": 10,
+        "source_support_both_yes": 4,
+        "source_support_both_no": 6,
+        "source_support_cohens_kappa": 1.0
+      }
+    },
+    "web_only": {
+      "n_messages": 10,
+      "raters": {
+        "rater_1": {
+          "reasonableness_mean": 3.5,
+          "reasonableness_median": 3.0,
+          "source_support_yes": 5,
+          "source_support_rate": 0.5
+        },
+        "rater_2": {
+          "reasonableness_mean": 3.4,
+          "reasonableness_median": 3.5,
+          "source_support_yes": 7,
+          "source_support_rate": 0.7
+        }
+      },
+      "inter_rater": {
+        "reasonableness_exact": 7,
+        "reasonableness_within_one": 10,
+        "reasonableness_linear_weighted_cohens_kappa": 0.792,
+        "source_support_exact": 8,
+        "source_support_both_yes": 5,
+        "source_support_both_no": 3,
+        "source_support_cohens_kappa": 0.6
+      }
+    },
+    "hybrid": {
+      "n_messages": 10,
+      "raters": {
+        "rater_1": {
+          "reasonableness_mean": 3.9,
+          "reasonableness_median": 4.5,
+          "source_support_yes": 7,
+          "source_support_rate": 0.7
+        },
+        "rater_2": {
+          "reasonableness_mean": 3.6,
+          "reasonableness_median": 4.0,
+          "source_support_yes": 8,
+          "source_support_rate": 0.8
+        }
+      },
+      "inter_rater": {
+        "reasonableness_exact": 5,
+        "reasonableness_within_one": 10,
+        "reasonableness_linear_weighted_cohens_kappa": 0.621,
+        "source_support_exact": 9,
+        "source_support_both_yes": 7,
+        "source_support_both_no": 2,
+        "source_support_cohens_kappa": 0.737
+      }
+    }
+  }
+}
