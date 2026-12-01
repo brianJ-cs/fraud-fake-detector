@@ -29,7 +29,8 @@ copy .env.example .env   # 依需要填入 HF_TOKEN 和 GEMINI_API_KEY
 | `python scripts/sample_label_review_v2.py` | 根據已有的第一輪抽查表抽出第二輪人工樣本。 |
 | `python scripts/import_manual_reviews.py --allow-cleaning-match --output-dir data/processed/manual_review_import_v2` | 匯入兩輪人工抽查結果。若 CSV 檔名不同，以 `--reviews` 指定實際檔名。 |
 | `python scripts/prepare_classifier_data.py` | 將可用資料分成弱標籤訓練集與人工開發集。 |
-| `python scripts/train_svm_baseline.py` | 訓練並評估 TF-IDF 加線性 SVM。 |
+| `python scripts/train_svm_baseline.py` | 訓練並評估 TF-IDF 加線性 SVM（542 則弱標籤基線）。 |
+| `python scripts/train_bge_classifier.py` | 以查核資料庫去重與三層防外洩後的 50,429 則 Cofacts BGE 向量訓練輕量分類器並評估正式測試集。 |
 | `python scripts/run_gemini_zero_shot.py` | 用 3 則自造訊息測試 Gemini API。加上 `--evaluate-dev` 才會送出經遮蔽的開發集訊息並計算指標。 |
 | `python scripts/run_gemini_zero_shot.py --evaluate-dev --few-shot` | 用相同開發集測試加入 6 則範例的提示詞。 |
 | `python scripts/run_gemini_zero_shot.py --analyze-demo` | 測試可疑片段標示與風險分級。 |
@@ -40,25 +41,27 @@ copy .env.example .env   # 依需要填入 HF_TOKEN 和 GEMINI_API_KEY
 
 ### 實驗一 三類分類
 
-開發集包含 85 則人工抽查資料。542 則弱標籤訓練出的 SVM 在開發集的準確率為 23.5%、Macro-F1 為 0.233。Gemini zero-shot 為 87.1%、0.838，few-shot 為 83.5%、0.799。
+開發集包含 85 則人工抽查資料。542 則弱標籤訓練出的 TF-IDF SVM 在開發集準確率為 23.5%（Macro-F1 0.233）；改以查核資料庫去重與三層防外洩後的 50,429 則 Cofacts BGE 向量訓練 `LogisticRegression` 後，開發集提升至 67.1%（Macro-F1 0.609）；Gemini zero-shot 為 87.1%（0.838），few-shot 為 83.5%（0.799）。
 
-正式比較採固定 300 則清單中 211 則有人工確認答案的資料。包含吳則顯 124 則及江柏賢 87 則。另有 28 則跳過與 61 則 AI 標籤待人工複核。
+正式比較採固定 300 則清單中全部 **272 則**人工確認答案（吳則顯 124 則、江柏賢 148 則；另有 28 則跳過）。
 
-| 方法 | 正式準確率 | Macro-F1 | 詐騙召回率 |
-| --- | ---: | ---: | ---: |
-| TF-IDF＋線性 SVM | 22.3% | 0.145 | 0／70 |
-| Gemini zero-shot | 75.8% | 0.746 | 57／70 |
-| Gemini few-shot | 73.0% | 0.715 | 56／70 |
+| 方法 | 正式準確率 (272) | Macro-F1 | 詐騙召回率 | 有文字子集 Macro-F1 (238) |
+| --- | ---: | ---: | ---: | ---: |
+| TF-IDF＋線性 SVM（542 則弱標籤） | 23.2% | 0.149 | 0／91 | 0.162 |
+| BGE＋LogisticRegression（50,429 則防外洩弱標籤） | 60.3% | 0.587 | 76／91 | 0.626 |
+| Gemini zero-shot | 75.7% | 0.747 | 73／91 | 0.780 |
+| Gemini few-shot | 73.9% | 0.729 | 73／91 | 0.759 |
 
-人工標籤的探索性五折重跑得到 60.7% 準確率與 0.453 Macro-F1。詐騙召回為 40／70，謠言召回為 0／42。[實驗一完整結果](experiments/實驗一_三類訊息分類比較.md)
+人工標籤的探索性五折重跑（272 則）中，TF-IDF SVM 得到 60.7% 準確率與 0.484 Macro-F1，BGE LogisticRegression 得到 56.3% 準確率與 0.560 Macro-F1（多數類別基準 45.2%）。[實驗一完整結果](experiments/實驗一_三類訊息分類比較.md) · [BGE 分類器彙總](experiments/bge_classifier_v1.json)
 
-將 Cofacts 原始資料及既有 `train_weak.jsonl`、`dev_human.jsonl` 備妥後，可用下列指令依固定 ID 重建正式測試集及重跑評估。SVM 正式預測也需要既有基準模型及其開發集結果。
+將 Cofacts 原始資料、查核資料庫向量及既有 `train_weak.jsonl`、`dev_human.jsonl` 備妥後，可用下列指令依固定 ID 重建 272 則正式測試集及重跑評估。SVM 正式預測也需要既有基準模型及其開發集結果。
 
 ```powershell
-python scripts/run_experiment1.py prepare
-python scripts/run_experiment1.py svm
-python scripts/run_experiment1.py gemini
-python scripts/evaluate_svm_human_cv.py --output data/processed/svm_human_cv_v1.json
+python scripts/run_experiment1.py prepare --output-dir data/processed/experiment1_formal_272_v1
+python scripts/run_experiment1.py svm --output-dir data/processed/experiment1_formal_272_v1
+python scripts/run_experiment1.py gemini --output-dir data/processed/experiment1_formal_272_v1
+python scripts/train_bge_classifier.py
+python scripts/evaluate_svm_human_cv.py --input data/processed/experiment1_formal_272_v1/formal_test.jsonl --output data/processed/svm_human_cv_272_v1.json
 ```
 
 ### 實驗二 詐騙片段標示
