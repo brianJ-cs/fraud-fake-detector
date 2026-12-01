@@ -177,11 +177,12 @@ def choose(label: str | None) -> None:
 
 
 cols = st.columns(3)
-for col, (key, word) in zip(cols, LABELS.items()):
+for n, (col, (key, word)) in enumerate(zip(cols, LABELS.items()), 1):
     with col:
-        label = f"{word}  ✓" if current == key else word
+        label = f"{n} {word}  ✓" if current == key else f"{n} {word}"
         st.button(label, key=f"b_{key}", type="primary" if key == suggestion else "secondary",
-                  on_click=choose, args=(key,), use_container_width=True)
+                  on_click=choose, args=(key,), use_container_width=True, shortcut=str(n))
+st.caption("快捷鍵：1 詐騙　2 謠言　3 正常")
 
 left, mid, right = st.columns([1, 1, 1])
 with left:
