@@ -17,7 +17,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
-from factcheck.verify import Verifier  # noqa: E402
+from factcheck.verify import Verifier, guess  # noqa: E402
 from make_label_set import mask  # noqa: E402
 
 try:
@@ -36,6 +36,7 @@ VERDICT = {  # verdict -> (中文, color)
     "true": ("正確", "#188038"),
     "unverifiable": ("無法查證", "#80868b"),
 }
+GUESS_ZH = {"likely_false": "比較像謠言或詐騙", "likely_true": "看起來大致合理", "unsure": "看不出來"}
 MODE_ZH = {"hybrid": "混合（先查資料庫，沒有再上網）", "db_only": "只查 Cofacts 資料庫", "web_only": "只上網搜尋"}
 
 
@@ -105,6 +106,12 @@ if st.button("分析", type="primary", use_container_width=True, disabled=not te
                 res = get_verifier().verify(clean, mode=mode, msg_id=(cls or {}).get("id", "web"))
             except Exception as e:
                 st.error(f"查證暫時無法完成：{e}")
+        if res and res["claims"] and not any(c["sources"] for c in res["claims"]):
+            with st.spinner("找不到來源，請 AI 依常理推測…"):
+                try:
+                    res["guess"] = guess(clean)
+                except Exception:
+                    pass  # a guess is optional; the page still shows "unverifiable"
     st.session_state.result = (clean, cls, res)
 
 if "result" in st.session_state:
@@ -155,6 +162,11 @@ if "result" in st.session_state:
                 f'<b>{html.escape(c["claim"])}</b><div style="margin-top:.45rem">{html.escape(c["explanation"])}</div>'
                 f'{srcs or "<div class=src>沒有找到來源</div>"}</div>',
                 unsafe_allow_html=True)
+        if res.get("guess"):
+            g = res["guess"]
+            word = GUESS_ZH.get(g.get("guess"), "看不出來")
+            st.warning(f"⚠️ **沒有找到可信來源，以下是 AI 依常理推測，不是查證結果，僅供參考。**\n\n"
+                       f"推測：**{word}**　{g.get('reason', '')}")
 
 st.divider()
 st.caption("查核資料來源：Cofacts 真的假的（CC BY-SA 4.0）、事實查核中心、MyGoPen、政府網站與主要新聞媒體。"
