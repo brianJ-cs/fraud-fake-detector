@@ -9,6 +9,7 @@ Keys:  1 / 2  = 已標片段都合理：是 / 否   (skipped for cases with no s
        3 / 4  = 有漏標：是 / 否
 """
 import html
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -31,37 +32,63 @@ def is_done(r) -> bool:
     return bool(r[MISS]) and (bool(r[OK]) or not has_spans(r))
 
 
+# Review mode (run with `-- --review`): after round 1, show only the cases where
+# this rater and the AI rater differ, with the AI's score and note. Round 1 is
+# kept in reviewer_2_江柏賢_round1.csv so both rounds can be reported.
+REVIEW = "--review" in sys.argv
+AI_FILE = ROOT / "data" / "exp2" / "reviewer_ai_claude.csv"
+ROUND1 = ROOT / "data" / "exp2" / "reviewer_2_江柏賢_round1.csv"
+
 if "df" not in st.session_state:
     df = pd.read_csv(OUT if OUT.exists() else SHEET, encoding="utf-8-sig", dtype=str).fillna("")
     st.session_state.df = df
-    todo = [k for k in range(len(df)) if not is_done(df.iloc[k])]
-    st.session_state.i = todo[0] if todo else 0
+    if REVIEW:
+        if not ROUND1.exists():
+            df.to_csv(ROUND1, index=False, encoding="utf-8-sig")
+        r1 = pd.read_csv(ROUND1, encoding="utf-8-sig", dtype=str).fillna("")
+        ai = pd.read_csv(AI_FILE, encoding="utf-8-sig", dtype=str).fillna("")
+        st.session_state.ai = ai
+        st.session_state.rows = [k for k in range(len(df))
+                                 if (r1.at[k, OK], r1.at[k, MISS]) != (ai.at[k, OK], ai.at[k, MISS])]
+    else:
+        st.session_state.rows = list(range(len(df)))
+    todo = [p for p, k in enumerate(st.session_state.rows) if not is_done(df.iloc[k])]
+    st.session_state.pos = todo[0] if todo else 0
 df = st.session_state.df
+rows = st.session_state.rows
 
 
 def set_value(col, value):
-    i = st.session_state.i
+    i = rows[st.session_state.pos]
     df.at[i, col] = value
     df.to_csv(OUT, index=False, encoding="utf-8-sig")
-    if is_done(df.iloc[i]):
-        later = [k for k in range(i + 1, len(df)) if not is_done(df.iloc[k])]
+    if REVIEW:
+        st.session_state.seen = st.session_state.get("seen", set()) | {(i, col)}
+        need = {OK, MISS} if has_spans(df.iloc[i]) else {MISS}
+        if not need - {c for k, c in st.session_state.seen if k == i} and st.session_state.pos < len(rows) - 1:
+            st.session_state.pos += 1
+    elif is_done(df.iloc[i]):
+        later = [p for p in range(st.session_state.pos + 1, len(rows)) if not is_done(df.iloc[rows[p]])]
         if later:
-            st.session_state.i = later[0]
+            st.session_state.pos = later[0]
 
 
-n_done = sum(is_done(df.iloc[k]) for k in range(len(df)))
-st.progress(n_done / len(df), text=f"已完成 {n_done} / {len(df)}")
-
-i = st.session_state.i
+pos = st.session_state.pos
+i = rows[pos]
 row = df.iloc[i]
+if REVIEW:
+    st.progress((pos + 1) / len(rows), text=f"第二輪：只看跟 AI 不同的 {len(rows)} 則（第 {pos + 1} 則）")
+else:
+    n_done = sum(is_done(df.iloc[k]) for k in rows)
+    st.progress(n_done / len(rows), text=f"已完成 {n_done} / {len(rows)}")
 nav = st.columns([1, 3, 1])
-if nav[0].button("← 上一則", disabled=i == 0, use_container_width=True):
-    st.session_state.i -= 1
+if nav[0].button("← 上一則", disabled=pos == 0, use_container_width=True):
+    st.session_state.pos -= 1
     st.rerun()
 nav[1].markdown(f"<div style='text-align:center;font-size:1.2rem'><b>編號 {row['編號']}</b>"
                 f"{'　✅' if is_done(row) else ''}</div>", unsafe_allow_html=True)
-if nav[2].button("下一則 →", disabled=i == len(df) - 1, use_container_width=True):
-    st.session_state.i += 1
+if nav[2].button("下一則 →", disabled=pos == len(rows) - 1, use_container_width=True):
+    st.session_state.pos += 1
     st.rerun()
 
 msg = row["訊息"].removeprefix("訊息：")
@@ -85,6 +112,15 @@ def two_buttons(col, yes_key, no_key, yes_word="是", no_word="否"):
             st.rerun()
 
 
+if REVIEW:
+    a = st.session_state.ai.iloc[i]
+    yn = {"1": "是", "0": "否", "": "（不適用）"}
+    st.info(f"**AI 評分者的看法**：片段都合理 {yn[a[OK]]}、有漏標 {yn[a[MISS]]}"
+            + (f"\n\n理由：{a['備註']}" if a["備註"] else "")
+            + f"\n\n你第一輪：片段都合理 {yn[pd.read_csv(ROUND1, encoding='utf-8-sig', dtype=str).fillna('').at[i, OK]]}、"
+              f"有漏標 {yn[pd.read_csv(ROUND1, encoding='utf-8-sig', dtype=str).fillna('').at[i, MISS]]}。"
+              "照你自己的判斷，維持或改都可以。")
+
 st.divider()
 if has_spans(row):
     st.markdown("**標出的片段都合理嗎？**（每一段都真的可疑）")
@@ -95,5 +131,7 @@ st.markdown("**有漏標嗎？**（還有明顯可疑的句子沒被標出來）
 two_buttons(MISS, "3", "4", "有漏標", "沒有漏標")
 st.caption("快捷鍵：1 合理　2 不合理　3 有漏標　4 沒有漏標")
 
-if n_done == len(df):
+if REVIEW and pos == len(rows) - 1:
+    st.success("這是最後一則。按完就完成了，結果已自動存檔。")
+elif not REVIEW and sum(is_done(df.iloc[k]) for k in rows) == len(rows):
     st.success(f"全部完成！已存到 {OUT.relative_to(ROOT)}")
