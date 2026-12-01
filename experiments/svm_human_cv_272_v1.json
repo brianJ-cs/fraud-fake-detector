@@ -1,0 +1,160 @@
+{
+  "evaluation": "exploratory_human_labels_grouped_5_fold",
+  "grouping": "same normalized masked input",
+  "cases": 272,
+  "label_counts": {
+    "normal": 123,
+    "scam": 91,
+    "rumor": 58
+  },
+  "fold_sizes": [
+    {
+      "train": 217,
+      "test": 55
+    },
+    {
+      "train": 217,
+      "test": 55
+    },
+    {
+      "train": 218,
+      "test": 54
+    },
+    {
+      "train": 218,
+      "test": 54
+    },
+    {
+      "train": 218,
+      "test": 54
+    }
+  ],
+  "svm": {
+    "accuracy": 0.6066176470588235,
+    "macro_f1": 0.48390145878091584,
+    "weighted_f1": 0.5538154725278083,
+    "classification_report": {
+      "scam": {
+        "precision": 0.8181818181818182,
+        "recall": 0.5934065934065934,
+        "f1-score": 0.6878980891719745,
+        "support": 91.0
+      },
+      "rumor": {
+        "precision": 0.375,
+        "recall": 0.05172413793103448,
+        "f1-score": 0.09090909090909091,
+        "support": 58.0
+      },
+      "normal": {
+        "precision": 0.5454545454545454,
+        "recall": 0.8780487804878049,
+        "f1-score": 0.6728971962616822,
+        "support": 123.0
+      },
+      "accuracy": 0.6066176470588235,
+      "macro avg": {
+        "precision": 0.5795454545454546,
+        "recall": 0.507726503941811,
+        "f1-score": 0.48390145878091584,
+        "support": 272.0
+      },
+      "weighted avg": {
+        "precision": 0.600350935828877,
+        "recall": 0.6066176470588235,
+        "f1-score": 0.5538154725278083,
+        "support": 272.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "scam",
+        "rumor",
+        "normal"
+      ],
+      "rows": "human_label",
+      "columns": "predicted_label",
+      "values": [
+        [
+          54,
+          0,
+          37
+        ],
+        [
+          2,
+          3,
+          53
+        ],
+        [
+          10,
+          5,
+          108
+        ]
+      ]
+    }
+  },
+  "majority": {
+    "accuracy": 0.4522058823529412,
+    "macro_f1": 0.20759493670886076,
+    "weighted_f1": 0.28162695457930004,
+    "classification_report": {
+      "scam": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 91.0
+      },
+      "rumor": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 58.0
+      },
+      "normal": {
+        "precision": 0.4522058823529412,
+        "recall": 1.0,
+        "f1-score": 0.6227848101265823,
+        "support": 123.0
+      },
+      "accuracy": 0.4522058823529412,
+      "macro avg": {
+        "precision": 0.15073529411764705,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.20759493670886076,
+        "support": 272.0
+      },
+      "weighted avg": {
+        "precision": 0.20449016003460208,
+        "recall": 0.4522058823529412,
+        "f1-score": 0.28162695457930004,
+        "support": 272.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "scam",
+        "rumor",
+        "normal"
+      ],
+      "rows": "human_label",
+      "columns": "predicted_label",
+      "values": [
+        [
+          0,
+          0,
+          91
+        ],
+        [
+          0,
+          0,
+          58
+        ],
+        [
+          0,
+          0,
+          123
+        ]
+      ]
+    }
+  }
+}
