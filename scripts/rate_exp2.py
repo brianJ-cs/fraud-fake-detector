@@ -35,9 +35,18 @@ def is_done(r) -> bool:
 # Review mode (run with `-- --review`): after round 1, show only the cases where
 # this rater and the AI rater differ, with the AI's score and note. Round 1 is
 # kept in reviewer_2_江柏賢_round1.csv so both rounds can be reported.
-REVIEW = "--review" in sys.argv
-AI_FILE = ROOT / "data" / "exp2" / "reviewer_ai_claude.csv"
-ROUND1 = ROOT / "data" / "exp2" / "reviewer_2_江柏賢_round1.csv"
+# Discuss mode (`-- --discuss`): same idea, against the other human rater's
+# round 1 (reviewer_1_initial.csv); the previous answers are kept in _round2.csv.
+DISCUSS = "--discuss" in sys.argv
+REVIEW = "--review" in sys.argv or DISCUSS
+if DISCUSS:
+    AI_FILE = ROOT / "data" / "exp2" / "reviewer_1_initial.csv"
+    ROUND1 = ROOT / "data" / "exp2" / "reviewer_2_江柏賢_round2.csv"
+    WHO = "吳則顯"
+else:
+    AI_FILE = ROOT / "data" / "exp2" / "reviewer_ai_claude.csv"
+    ROUND1 = ROOT / "data" / "exp2" / "reviewer_2_江柏賢_round1.csv"
+    WHO = "AI 評分者"
 
 if "df" not in st.session_state:
     df = pd.read_csv(OUT if OUT.exists() else SHEET, encoding="utf-8-sig", dtype=str).fillna("")
@@ -77,7 +86,8 @@ pos = st.session_state.pos
 i = rows[pos]
 row = df.iloc[i]
 if REVIEW:
-    st.progress((pos + 1) / len(rows), text=f"第二輪：只看跟 AI 不同的 {len(rows)} 則（第 {pos + 1} 則）")
+    st.progress((pos + 1) / len(rows), text=f"{'討論' if DISCUSS else '第二輪'}：只看跟{WHO}不同的 {len(rows)} 則"
+                                            f"（第 {pos + 1} 則）")
 else:
     n_done = sum(is_done(df.iloc[k]) for k in rows)
     st.progress(n_done / len(rows), text=f"已完成 {n_done} / {len(rows)}")
@@ -115,11 +125,12 @@ def two_buttons(col, yes_key, no_key, yes_word="是", no_word="否"):
 if REVIEW:
     a = st.session_state.ai.iloc[i]
     yn = {"1": "是", "0": "否", "": "（不適用）"}
-    st.info(f"**AI 評分者的看法**：片段都合理 {yn[a[OK]]}、有漏標 {yn[a[MISS]]}"
-            + (f"\n\n理由：{a['備註']}" if a["備註"] else "")
-            + f"\n\n你第一輪：片段都合理 {yn[pd.read_csv(ROUND1, encoding='utf-8-sig', dtype=str).fillna('').at[i, OK]]}、"
-              f"有漏標 {yn[pd.read_csv(ROUND1, encoding='utf-8-sig', dtype=str).fillna('').at[i, MISS]]}。"
-              "照你自己的判斷，維持或改都可以。")
+    prev = pd.read_csv(ROUND1, encoding="utf-8-sig", dtype=str).fillna("").iloc[i]
+    st.info(f"**{WHO}的看法**：片段都合理 {yn[a[OK]]}、有漏標 {yn[a[MISS]]}"
+            + (f"\n\n理由：{a['備註']}" if a["備註"] else "\n\n（沒有寫理由）")
+            + f"\n\n你上一輪：片段都合理 {yn[prev[OK]]}、有漏標 {yn[prev[MISS]]}。"
+              + ("規則：類別標錯也算「不合理」。" if DISCUSS else "")
+              + "照你自己的判斷，維持或改都可以。")
 
 st.divider()
 if has_spans(row):
