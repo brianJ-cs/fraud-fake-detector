@@ -193,7 +193,7 @@ def prompt_hash(examples=()):
     return hashlib.sha256(prompt.encode("utf-8")).hexdigest()
 
 
-def request_json(text, model, api_key, messages, schema_name, schema):
+def request_json(text, model, api_key, messages, schema_name, schema, timeout=60):
     body = {
         "model": model,
         "messages": messages + [
@@ -209,7 +209,7 @@ def request_json(text, model, api_key, messages, schema_name, schema):
         method="POST",
     )
     try:
-        with urlopen(request, timeout=60) as response:
+        with urlopen(request, timeout=timeout) as response:
             payload = json.load(response)
     except HTTPError as error:
         status = error.code
@@ -291,13 +291,13 @@ def scam_risk(spans):
     return "low" if categories else None
 
 
-def analyze_message(text, article_id, model, api_key):
+def analyze_message(text, article_id, model, api_key, timeout=60):
     """分析清理後的訊息，回傳分類結果。片段位置以同一份 text 計算。"""
     if not text.strip():
         raise ValueError("請輸入可分析的訊息")
     result, api_model = request_json(
         text, model, api_key, [{"role": "system", "content": ANALYSIS_PROMPT}],
-        "message_risk_analysis", ANALYSIS_SCHEMA,
+        "message_risk_analysis", ANALYSIS_SCHEMA, timeout,
     )
     check_classification(result)
     label = result["label"]

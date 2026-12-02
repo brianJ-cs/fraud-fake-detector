@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
-FALLBACK = "gemini-3.1-flash-lite-preview"  # same model family; used when MODEL is overloaded (503)
+FALLBACK = "gemini-3.5-flash-lite"  # used when MODEL is overloaded (503) or rate-limited (429); listed for both our keys
 MIN_GAP = float(os.getenv("GEMINI_MIN_GAP", "4"))  # seconds between calls (free tier ~15 a minute)
 RETRIES = 8  # with the waits below, rides out about 5 minutes of "overloaded"
 
@@ -75,7 +75,7 @@ def ask_json(prompt: str, schema: dict, temperature: float = 0.0) -> dict:
                                            "Timeout", "ConnectionReset"))
             if not retry or attempt == RETRIES - 1:
                 raise
-            if "503" in msg or "UNAVAILABLE" in msg:
+            if any(s in msg for s in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED")):  # free-tier limits are per model
                 model = FALLBACK if model == MODEL else MODEL
             pause = min(60, 5 * 2 ** attempt)  # 5, 10, 20, 40 s
             time.sleep(pause)
