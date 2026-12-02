@@ -66,7 +66,7 @@ python scripts/evaluate_svm_human_cv.py --input data/processed/experiment1_forma
 
 ### 實驗二 詐騙片段標示
 
-50 則經人工確認的詐騙案例中，Gemini 辨認出 47 則，其中 46 則有可核對的片段。兩位評分者獨立評分、不取共識：吳則顯判 27／46 則片段全都合理、25／50 則有漏標，江柏賢判 46／46 則全都合理、15／50 則有漏標（第二輪）。[實驗二完整結果](experiments/實驗二_詐騙片段評估.md)
+50 則經人工確認的詐騙案例中，Gemini 辨認出 47 則（94.0%），其中 46 則有可逐字核對的片段（92.0%）。兩位評分者先完成獨立初評（吳則顯合理 27／46、漏標 25／50；江柏賢第一輪 46／46、0／50，第二輪參考 AI 理由後 46／46、15／50），再對齊三項判準討論修訂：修訂後合理一致 45／46（97.8%、κ = 0.934，兩人 36／46 與 37／46）、漏標一致 49／50（98.0%、κ = 0.959，兩人 22／50 與 21／50），保留編號 37 一則分歧。[實驗二完整結果](experiments/實驗二_詐騙片段評估.md) · [實驗二彙總](experiments/exp2_review_summary_v2.json) · [逐筆純分數](experiments/ratings/README.md)
 
 ### 實驗三 謠言查證
 
@@ -78,9 +78,9 @@ python scripts/evaluate_svm_human_cv.py --input data/processed/experiment1_forma
 | 只上網 | 48%（24／50） | 14.4 秒 |
 | 混合 | 48%（24／50） | 9.6 秒 |
 
-混合與只上網各檢出 24 則，混合的中位時間少 4.8 秒。30 筆人工評分另行進行。[實驗三執行摘要](experiments/exp3_summary.json)
+混合與只上網各檢出 24 則，混合的中位時間少 4.8 秒。30 筆雙人盲評（`scripts/rate_exp3.py`）已完成初評與討論修訂：全體 30 筆來源支持一致率初評 28／30（κ = 0.842）、修訂後 30／30（100%）；有來源 22 筆之說明合理性修訂後全數在 1 分以內（22／22，加權 κ = 0.503）。[實驗三完整結果](experiments/實驗三_謠言查證評估.md) · [盲評彙總](experiments/exp3_blind_review_summary_v2.json) · [模式對照表](experiments/ratings/exp3_rating_key.csv) · [執行摘要](experiments/exp3_summary.json)
 
-從專案根目錄執行 `streamlit run app/app.py` 可開啟網站。網站顯示分類、理由、風險和可疑片段，並依 `needs_verification` 交由查證流程。
+從專案根目錄執行 `streamlit run app/app.py` 可開啟網站。網站顯示分類、理由、風險和可疑片段，並依 `needs_verification` 交由查證流程。分類暫時失敗時，網站仍會嘗試查證。
 
 ## 資料夾
 
