@@ -6,6 +6,7 @@
 | --- | --- |
 | `exp3_江柏賢.csv`、`exp3_吳則顯.csv` | 實驗三 30 筆查證結果的評分（row_id 對應 `data/exp3/rating_sheet.csv`） |
 | `exp3_rating_key.csv` | 實驗三每個 row_id 是哪種查證模式（評分時隱藏） |
+| `exp2_吳則顯_round1.csv` | 實驗二 50 則，吳則顯獨立評分 |
 | `exp2_江柏賢_round1.csv` | 實驗二 50 則，江柏賢獨立評的第一輪 |
 | `exp2_江柏賢_round2.csv` | 實驗二第二輪：第一輪與 AI 評分者不同的 18 則，看過 AI 理由後自行維持或修改（改了 15 則） |
 | `exp2_ai_claude.csv` | 實驗二 AI 評分者（Claude），只當額外對照，不算人工評分 |
