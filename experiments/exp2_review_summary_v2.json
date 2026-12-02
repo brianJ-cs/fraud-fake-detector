@@ -1,0 +1,863 @@
+{
+  "cases": 50,
+  "predicted_scam": 47,
+  "cases_with_verified_spans": 46,
+  "no_span_cases": [
+    2,
+    4,
+    11,
+    22
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "scam_spans_v2",
+  "pure_human_round1": {
+    "reasonable_46": {
+      "agree": 27,
+      "denominator": 46,
+      "rate": 0.587,
+      "cohens_kappa": 0.0,
+      "rater_1_yes": 27,
+      "rater_2_yes": 46,
+      "disagreements": [
+        {
+          "case": 3,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 9,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 10,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 15,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 20,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 24,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 25,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 27,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 28,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 31,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 32,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 33,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 34,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 36,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 37,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 42,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 45,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 47,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 49,
+          "rater_1": 0,
+          "rater_2": 1
+        }
+      ]
+    },
+    "missed_50": {
+      "agree": 25,
+      "denominator": 50,
+      "rate": 0.5,
+      "cohens_kappa": 0.0,
+      "rater_1_yes": 25,
+      "rater_2_yes": 0,
+      "disagreements": [
+        {
+          "case": 2,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 4,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 5,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 11,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 13,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 14,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 15,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 18,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 20,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 22,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 24,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 27,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 28,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 31,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 34,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 35,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 36,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 37,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 39,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 40,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 41,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 42,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 45,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 49,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 50,
+          "rater_1": 1,
+          "rater_2": 0
+        }
+      ]
+    }
+  },
+  "intermediate_wu_r1_vs_jiang_r2_ai_assisted": {
+    "reasonable_46": {
+      "agree": 27,
+      "denominator": 46,
+      "rate": 0.587,
+      "cohens_kappa": 0.0,
+      "rater_1_yes": 27,
+      "rater_2_yes": 46,
+      "disagreements": [
+        {
+          "case": 3,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 9,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 10,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 15,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 20,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 24,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 25,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 27,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 28,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 31,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 32,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 33,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 34,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 36,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 37,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 42,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 45,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 47,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 49,
+          "rater_1": 0,
+          "rater_2": 1
+        }
+      ]
+    },
+    "missed_50": {
+      "agree": 36,
+      "denominator": 50,
+      "rate": 0.72,
+      "cohens_kappa": 0.44,
+      "rater_1_yes": 25,
+      "rater_2_yes": 15,
+      "disagreements": [
+        {
+          "case": 8,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 13,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 14,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 15,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 18,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 31,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 33,
+          "rater_1": 0,
+          "rater_2": 1
+        },
+        {
+          "case": 35,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 37,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 40,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 41,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 42,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 45,
+          "rater_1": 1,
+          "rater_2": 0
+        },
+        {
+          "case": 50,
+          "rater_1": 1,
+          "rater_2": 0
+        }
+      ]
+    }
+  },
+  "post_discussion_revised": {
+    "reasonable_46": {
+      "agree": 45,
+      "denominator": 46,
+      "rate": 0.9783,
+      "cohens_kappa": 0.9337,
+      "rater_1_yes": 36,
+      "rater_2_yes": 37,
+      "disagreements": [
+        {
+          "case": 37,
+          "rater_1": 0,
+          "rater_2": 1
+        }
+      ]
+    },
+    "missed_50": {
+      "agree": 49,
+      "denominator": 50,
+      "rate": 0.98,
+      "cohens_kappa": 0.9592,
+      "rater_1_yes": 22,
+      "rater_2_yes": 21,
+      "disagreements": [
+        {
+          "case": 37,
+          "rater_1": 1,
+          "rater_2": 0
+        }
+      ]
+    }
+  },
+  "ai_claude_reference": {
+    "reasonable_yes": 44,
+    "reasonable_denominator": 46,
+    "missed_yes": 17,
+    "missed_denominator": 50,
+    "vs_wu_round1": {
+      "reasonable_46": {
+        "agree": 29,
+        "denominator": 46,
+        "rate": 0.6304,
+        "cohens_kappa": 0.1213,
+        "rater_1_yes": 27,
+        "rater_2_yes": 44,
+        "disagreements": [
+          {
+            "case": 3,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 9,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 10,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 15,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 20,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 24,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 25,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 27,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 31,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 32,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 34,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 36,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 37,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 42,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 45,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 47,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 49,
+            "rater_1": 0,
+            "rater_2": 1
+          }
+        ]
+      },
+      "missed_50": {
+        "agree": 40,
+        "denominator": 50,
+        "rate": 0.8,
+        "cohens_kappa": 0.6,
+        "rater_1_yes": 25,
+        "rater_2_yes": 17,
+        "disagreements": [
+          {
+            "case": 8,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 13,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 14,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 31,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 35,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 37,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 40,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 42,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 45,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 50,
+            "rater_1": 1,
+            "rater_2": 0
+          }
+        ]
+      }
+    },
+    "vs_revised_wu": {
+      "reasonable_46": {
+        "agree": 36,
+        "denominator": 46,
+        "rate": 0.7826,
+        "cohens_kappa": 0.1016,
+        "rater_1_yes": 36,
+        "rater_2_yes": 44,
+        "disagreements": [
+          {
+            "case": 15,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 24,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 25,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 27,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 28,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 34,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 37,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 42,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 45,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 47,
+            "rater_1": 0,
+            "rater_2": 1
+          }
+        ]
+      },
+      "missed_50": {
+        "agree": 45,
+        "denominator": 50,
+        "rate": 0.9,
+        "cohens_kappa": 0.792,
+        "rater_1_yes": 22,
+        "rater_2_yes": 17,
+        "disagreements": [
+          {
+            "case": 31,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 37,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 42,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 45,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 50,
+            "rater_1": 1,
+            "rater_2": 0
+          }
+        ]
+      }
+    },
+    "vs_revised_jiang": {
+      "reasonable_46": {
+        "agree": 37,
+        "denominator": 46,
+        "rate": 0.8043,
+        "cohens_kappa": 0.1191,
+        "rater_1_yes": 37,
+        "rater_2_yes": 44,
+        "disagreements": [
+          {
+            "case": 15,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 24,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 25,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 27,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 28,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 34,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 42,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 45,
+            "rater_1": 0,
+            "rater_2": 1
+          },
+          {
+            "case": 47,
+            "rater_1": 0,
+            "rater_2": 1
+          }
+        ]
+      },
+      "missed_50": {
+        "agree": 46,
+        "denominator": 50,
+        "rate": 0.92,
+        "cohens_kappa": 0.8314,
+        "rater_1_yes": 21,
+        "rater_2_yes": 17,
+        "disagreements": [
+          {
+            "case": 31,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 42,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 45,
+            "rater_1": 1,
+            "rater_2": 0
+          },
+          {
+            "case": 50,
+            "rater_1": 1,
+            "rater_2": 0
+          }
+        ]
+      }
+    }
+  },
+  "revision_changes": {
+    "wu_changed_from_r1_count": 14,
+    "wu_changed_cases": [
+      3,
+      8,
+      9,
+      10,
+      13,
+      14,
+      20,
+      28,
+      31,
+      32,
+      35,
+      36,
+      40,
+      49
+    ],
+    "jiang_changed_from_r2_count": 13,
+    "jiang_changed_from_r2_cases": [
+      15,
+      18,
+      24,
+      25,
+      27,
+      31,
+      33,
+      34,
+      41,
+      42,
+      45,
+      47,
+      50
+    ],
+    "jiang_changed_from_r1_count": 24
+  },
+  "discussion_rubric_notes": {
+    "impersonation": "即使假冒對象並非知名政府或大型網站，只要假藉機構或官方名義即算冒充官方；群組內自稱老師或小群體人物暫不列為名人。",
+    "guaranteed_profit": "無償或免息貸款承諾列入保證獲利範圍。",
+    "remaining_disagreement": "討論後仍保留 1 則分歧（編號 37），反映兩種理解皆具合理性。",
+    "ai_disclosure": "評分者二於第一輪純人工評分後、雙人討論前曾參考 AI 評分者（Claude）理由作第二輪調整；報告分別呈現純人工第一輪、AI 獨立對照與雙人討論後最終修訂。"
+  }
+}

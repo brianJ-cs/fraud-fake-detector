@@ -1,0 +1,258 @@
+{
+  "rows": 30,
+  "distinct_messages": 10,
+  "distinct_outputs_rated_in_rate_exp3": 19,
+  "rows_per_mode": 10,
+  "with_sources_rows": 22,
+  "no_sources_rows": 8,
+  "mode_key_validation": "passed",
+  "round1_independent": {
+    "all_30_rows": {
+      "n": 30,
+      "reasonableness": {
+        "exact": 10,
+        "exact_rate": 0.3333,
+        "within_one": 19,
+        "within_one_rate": 0.6333,
+        "linear_weighted_cohens_kappa": 0.0207,
+        "rater_1_mean": 3.633,
+        "rater_2_mean": 4.8
+      },
+      "source_support": {
+        "exact": 28,
+        "exact_rate": 0.9333,
+        "both_yes": 20,
+        "both_no": 8,
+        "cohens_kappa": 0.8421,
+        "rater_1_yes": 20,
+        "rater_2_yes": 22
+      }
+    },
+    "with_sources_22_rows": {
+      "n": 22,
+      "reasonableness": {
+        "exact": 10,
+        "exact_rate": 0.4545,
+        "within_one": 18,
+        "within_one_rate": 0.8182,
+        "linear_weighted_cohens_kappa": -0.1198,
+        "rater_1_mean": 4.318,
+        "rater_2_mean": 4.909
+      },
+      "source_support": {
+        "exact": 20,
+        "exact_rate": 0.9091,
+        "both_yes": 20,
+        "both_no": 0,
+        "cohens_kappa": 0.0,
+        "rater_1_yes": 20,
+        "rater_2_yes": 22
+      }
+    },
+    "no_sources_8_rows": {
+      "n": 8,
+      "reasonableness": {
+        "exact": 0,
+        "exact_rate": 0.0,
+        "within_one": 1,
+        "within_one_rate": 0.125,
+        "linear_weighted_cohens_kappa": -0.0213,
+        "rater_1_mean": 1.75,
+        "rater_2_mean": 4.5
+      },
+      "source_support": {
+        "exact": 8,
+        "exact_rate": 1.0,
+        "both_yes": 0,
+        "both_no": 8,
+        "cohens_kappa": null,
+        "rater_1_yes": 0,
+        "rater_2_yes": 0
+      }
+    },
+    "by_mode": {
+      "db_only": {
+        "n_total": 10,
+        "n_with_sources": 4,
+        "with_sources_reasonableness": {
+          "rater_1_mean": 4.75,
+          "rater_2_mean": 4.75,
+          "exact": 2,
+          "within_one": 4
+        },
+        "all_rows_source_support": {
+          "rater_1_yes": 4,
+          "rater_2_yes": 4,
+          "exact": 10,
+          "both_yes": 4,
+          "both_no": 6
+        }
+      },
+      "web_only": {
+        "n_total": 10,
+        "n_with_sources": 9,
+        "with_sources_reasonableness": {
+          "rater_1_mean": 4.0,
+          "rater_2_mean": 5.0,
+          "exact": 4,
+          "within_one": 6
+        },
+        "all_rows_source_support": {
+          "rater_1_yes": 7,
+          "rater_2_yes": 9,
+          "exact": 8,
+          "both_yes": 7,
+          "both_no": 1
+        }
+      },
+      "hybrid": {
+        "n_total": 10,
+        "n_with_sources": 9,
+        "with_sources_reasonableness": {
+          "rater_1_mean": 4.444,
+          "rater_2_mean": 4.889,
+          "exact": 4,
+          "within_one": 8
+        },
+        "all_rows_source_support": {
+          "rater_1_yes": 9,
+          "rater_2_yes": 9,
+          "exact": 10,
+          "both_yes": 9,
+          "both_no": 1
+        }
+      }
+    }
+  },
+  "post_discussion_revised": {
+    "all_30_rows": {
+      "n": 30,
+      "reasonableness": {
+        "exact": 14,
+        "exact_rate": 0.4667,
+        "within_one": 23,
+        "within_one_rate": 0.7667,
+        "linear_weighted_cohens_kappa": 0.2079,
+        "rater_1_mean": 3.7,
+        "rater_2_mean": 4.567
+      },
+      "source_support": {
+        "exact": 30,
+        "exact_rate": 1.0,
+        "both_yes": 20,
+        "both_no": 10,
+        "cohens_kappa": 1.0,
+        "rater_1_yes": 20,
+        "rater_2_yes": 20
+      }
+    },
+    "with_sources_22_rows": {
+      "n": 22,
+      "reasonableness": {
+        "exact": 14,
+        "exact_rate": 0.6364,
+        "within_one": 22,
+        "within_one_rate": 1.0,
+        "linear_weighted_cohens_kappa": 0.5028,
+        "rater_1_mean": 4.409,
+        "rater_2_mean": 4.591
+      },
+      "source_support": {
+        "exact": 22,
+        "exact_rate": 1.0,
+        "both_yes": 20,
+        "both_no": 2,
+        "cohens_kappa": 1.0,
+        "rater_1_yes": 20,
+        "rater_2_yes": 20
+      }
+    },
+    "no_sources_8_rows": {
+      "n": 8,
+      "reasonableness": {
+        "exact": 0,
+        "exact_rate": 0.0,
+        "within_one": 1,
+        "within_one_rate": 0.125,
+        "linear_weighted_cohens_kappa": -0.0213,
+        "rater_1_mean": 1.75,
+        "rater_2_mean": 4.5
+      },
+      "source_support": {
+        "exact": 8,
+        "exact_rate": 1.0,
+        "both_yes": 0,
+        "both_no": 8,
+        "cohens_kappa": null,
+        "rater_1_yes": 0,
+        "rater_2_yes": 0
+      }
+    },
+    "by_mode": {
+      "db_only": {
+        "n_total": 10,
+        "n_with_sources": 4,
+        "with_sources_reasonableness": {
+          "rater_1_mean": 4.75,
+          "rater_2_mean": 4.75,
+          "exact": 2,
+          "within_one": 4
+        },
+        "all_rows_source_support": {
+          "rater_1_yes": 4,
+          "rater_2_yes": 4,
+          "exact": 10,
+          "both_yes": 4,
+          "both_no": 6
+        }
+      },
+      "web_only": {
+        "n_total": 10,
+        "n_with_sources": 9,
+        "with_sources_reasonableness": {
+          "rater_1_mean": 4.111,
+          "rater_2_mean": 4.333,
+          "exact": 7,
+          "within_one": 9
+        },
+        "all_rows_source_support": {
+          "rater_1_yes": 7,
+          "rater_2_yes": 7,
+          "exact": 10,
+          "both_yes": 7,
+          "both_no": 3
+        }
+      },
+      "hybrid": {
+        "n_total": 10,
+        "n_with_sources": 9,
+        "with_sources_reasonableness": {
+          "rater_1_mean": 4.556,
+          "rater_2_mean": 4.778,
+          "exact": 5,
+          "within_one": 9
+        },
+        "all_rows_source_support": {
+          "rater_1_yes": 9,
+          "rater_2_yes": 9,
+          "exact": 10,
+          "both_yes": 9,
+          "both_no": 1
+        }
+      }
+    }
+  },
+  "revision_changes": {
+    "wu_changed_row_ids": [
+      15,
+      30
+    ],
+    "jiang_changed_row_ids": [
+      15,
+      18,
+      20,
+      30
+    ],
+    "note": "僅針對有來源且高分歧的 3 題（4 列：row 15/30、row 18、row 20）討論修訂；其餘 1 分差距列維持原判，無來源 8 列不列入有來源合理性計分（仍完整保留初評）。"
+  }
+}

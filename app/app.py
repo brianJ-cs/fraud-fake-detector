@@ -133,7 +133,10 @@ if "result" in st.session_state:
         if spans:
             st.caption("紅色＝可疑的句子：" + "、".join(sorted({s.get("category", "") for s in spans} - {""})))
     else:
-        st.info("分類功能待接上（吳則顯的部分）。")
+        if classify is None:
+            st.info("目前無法載入分類功能。")
+        else:
+            st.info("分類暫時無法完成。")
         st.markdown(f'<div class="msgbox">{html.escape(clean)}</div>', unsafe_allow_html=True)
 
     # ---- verification ----
